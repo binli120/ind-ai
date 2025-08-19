@@ -1,0 +1,14 @@
+# services/gap_rules.yaml
+- id: IND-2.6.3-PRIMARY-PHARM
+  title: 'Primary Pharmacodynamics present'
+  requires:
+    any_section_labels: ['Primary Pharmacodynamics', '2.6.2', '2.6.3']
+  severity: 'high'
+- id: IND-2.6.3-SECONDARY-JUSTIFY
+  title: 'Secondary pharmacodynamics justification'
+  when:
+    section_label: 'Secondary Pharmacodynamics'
+    text_contains_any: ['none conducted', 'not performed', 'no studies']
+  must:
+    adjacent_justification: true
+  severity: 'medium'

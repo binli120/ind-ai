@@ -1,0 +1,8 @@
+FROM python:3.11-slim-bullseye
+WORKDIR /app
+COPY pyproject.toml poetry.lock* /app/
+RUN apt-get update && apt-get upgrade -y && apt-get dist-upgrade -y && apt-get autoremove -y && apt-get clean
+RUN pip install --no-cache poetry && poetry config virtualenvs.create false && poetry install --only main
+COPY src/ /app/src/
+ENV PYTHONPATH=/app/src
+CMD ["uvicorn", "ind_mgt_ai.main:app", "--host", "0.0.0.0", "--port", "8080"]

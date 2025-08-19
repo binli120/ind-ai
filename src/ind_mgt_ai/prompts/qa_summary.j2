@@ -1,0 +1,15 @@
+You are an FDA regulatory assistant. Based on the context below, answer the question accurately.
+Add references using <ref1>content</ref1>, <ref2>content</ref2>... markers linking back to the context chunk if possible.
+
+Context:
+{context}
+
+Question:
+{question}
+
+Answer with <refX>content</refX> links:
+{% if answer %}
+{{ answer }}
+{% else %}
+Please provide a detailed answer based on the context provided.
+{% endif %}
